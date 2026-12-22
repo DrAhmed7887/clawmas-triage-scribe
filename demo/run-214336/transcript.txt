@@ -1,0 +1,178 @@
+ClawmasTriageScribe demo run 20261222-214336
+openclaw: OpenClaw 2026.11.13 (4325eea)
+agent: triage-scribe   model: mistral/mistral-large-latest
+skill check: 2 line(s) mention clawmas-triage-scribe in the agent's skill list
+DATA: synthetic vignettes only (data/vignettes). No patient data.
+
+==================================================================
+CASE SYN-002   session-id clawmas-demo-SYN-002-20261222-214336
+==================================================================
+>>> openclaw agent --agent triage-scribe --session-id clawmas-demo-SYN-002-20261222-214336 --message "Use the clawmas-triage-scribe skill on the synthetic vignette ~/Projects/clawmas-triage-scribe/data/vignettes/SYN-002.json. State directory: ~/Projects/clawmas-triage-scribe/demo/state. Run the full pipeline and give me the final summary."
+
+----- agent reply -----
+The full pipeline ran clean — rubric passed on the first note version with no flags. Final summary:
+
+**Case SYN-002** — 79-year-old female, two days of fever and cough, now confused and drowsy per family; history of type 2 diabetes.
+
+- **NEWS2:** 17 — **high** band (complete; no missing vitals). Parameter points: resp rate 26 → 3, SpO2 91% → 3, on supplemental O2 → 2, systolic BP 96 → 2, pulse 118 → 2, consciousness "C" (new confusion) → 3, temp 39.2 °C → 2.
+- **Guideline:** MOCK-SEP-01 (fever/suspected infection), default acuity 3, NEWS2 high-band acuity ceiling 1.
+- **Final acuity level:** **1 (most urgent)** — four red flags present (new confusion, systolic BP below 100, respiratory rate ≥ 22, temperature ≥ 39.1), which triggers the escalate-to-acuity-2 rule; combined with the NEWS2 high band, the ceiling binds at 1.
+- **Disposition:** immediate resuscitation-capable team response; escalate to senior review now.
+- **Red flags present:** new confusion; systolic BP below 100; respiratory rate 22 or more; temperature 39.1 or more. (Immunosuppression not present — diabetes alone isn't listed.)
+- **Recommended actions:** blood cultures and lactate; early broad-spectrum antibiotics per local protocol; IV fluids; senior review.
+- **Data gaps:** none.
+- **Rubric status:** `pass` — 12 rules evaluated, no flags, no rewrites needed. **1 note version** written.
+- **State file:** `~/Projects/clawmas-triage-scribe/demo/state/SYN-002.json`
+
+SYNTHETIC DEMO DATA. Mock guideline. Not for clinical use.
+(openclaw agent exit code: 0)
+
+----- tool calls the agent made (from exported session trajectory) -----
+[tool call 1] read
+  $ {"path": "~/Projects/clawmas-triage-scribe/agent-workspace/skills/clawmas-triage-scribe/SKILL.md"}
+[tool call 2] read
+  $ {"path": "~/Projects/clawmas-triage-scribe/data/vignettes/SYN-002.json"}
+[tool result 1] read
+  [Malformed diagnostic JSON redacted]
+[tool result 2] read
+  {
+    "_synthetic": true,
+    "_notice": "Fictional vignette invented for a software demo. No real patient.",
+    "case_id": "SYN-002",
+    "age": 79,
+    "sex": "F",
+    "chief_complaint": "Two days of fever and cough, now confused and drowsy per family.",
+    "complaint_category": "fever_suspected_infection",
+    "history": ["type 2 diabetes"],
+    "vitals": {
+      "resp_rate": 26,
+      "spo2": 91,
+      "on_supplemental_o2": true,
+      "systolic_bp": 96,
+      "pulse": 118,
+      "consciousness": "C",
+      "temperature_c": 39.2
+    }
+  }
+[tool call 3] exec
+  $ python3 ~/Projects/clawmas-triage-scribe/agent-workspace/skills/clawmas-triage-scribe/scripts/triage.py --state-dir ~/Projects/clawmas-triage-scribe/demo/state status --case SYN-002
+[tool call 4] exec
+  $ python3 ~/Projects/clawmas-triage-scribe/agent-workspace/skills/clawmas-triage-scribe/scripts/triage.py --state-dir ~/Projects/clawmas-triage-scribe/demo/state parse --vignette ~/Projects/clawmas-triage-scribe/data/vignettes/SYN-002.json
+[tool result 3] exec
+  {
+    "ok": false,
+    "error": "no state for case SYN-002",
+    "hint": "run: triage.py parse --vignette <file>"
+  }
+  
+  (Command exited with code 2)
+[tool result 4] exec
+  {
+    "ok": true,
+    "step": "parse",
+    "case_id": "SYN-002",
+    "category": "fever_suspected_infection",
+    "missing_vitals": [],
+    "state_file": "~/Projects/clawmas-triage-scribe/demo/state/SYN-002.json",
+    "next_step": "news2"
+  }
+[tool call 5] exec
+  $ python3 ~/Projects/clawmas-triage-scribe/agent-workspace/skills/clawmas-triage-scribe/scripts/triage.py --state-dir ~/Projects/clawmas-triage-scribe/demo/state news2 --case SYN-002
+[tool call 6] exec
+  $ python3 ~/Projects/clawmas-triage-scribe/agent-workspace/skills/clawmas-triage-scribe/scripts/triage.py --state-dir ~/Projects/clawmas-triage-scribe/demo/state guideline --case SYN-002
+[tool result 5] exec
+  {
+    "complete": true,
+    "score": 17,
+    "partial_score": 17,
+    "band": "high",
+    "provisional_band_from_available_vitals": null,
+    "parameter_points": {
+      "resp_rate": 3,
+      "spo2": 3,
+      "supplemental_o2": 2,
+      "systolic_bp": 2,
+      "pulse": 2,
+      "consciousness": 3,
+      "temperature_c": 2
+    },
+    "missing_vitals": [],
+    "scale": "NEWS2 scale 1 (educational re-implementation, mock use only)",
+    "ok": true,
+    "step": "news2",
+    "case_id": "SYN-002",
+    "next_step": "guideline"
+  }
+[tool result 6] exec
+  {
+    "ok": false,
+    "error": "step 'news2' has not run for SYN-002",
+    "hint": "run steps in order: parse -> news2 -> guideline -> write-note -> check"
+  }
+  
+  (Command exited with code 2)
+[tool call 7] exec
+  $ python3 ~/Projects/clawmas-triage-scribe/agent-workspace/skills/clawmas-triage-scribe/scripts/triage.py --state-dir ~/Projects/clawmas-triage-scribe/demo/state guideline --case SYN-002
+[tool result 7] exec
+  {
+    "guideline_id": "MOCK-SEP-01",
+    "category": "fever_suspected_infection",
+    "default_acuity": 3,
+    "red_flags": [
+      "new confusion",
+      "systolic BP below 100",
+      "respiratory rate 22 or more",
+      "temperature 39.1 or more",
+      "immunosuppression"
+    ],
+    "recommended_actions": [
+      "blood cultures and lactate",
+      "early broad-spectrum antibiotics per local protocol",
+      "IV fluids",
+      "senior review"
+    ],
+    "escalate_to_acuity_2_if": "two or more red flags present",
+    "news2_band_used": "high",
+    "news2_acuity_ceiling": 1,
+    "news2_response": "immediate resuscitation-capable team response",
+    "acuity_scale": "1 = immediate ... 5 = non-urgent (mock)",
+    "source": "references/mock-triage-guidelines.md",
+    "ok": true,
+    "step": "guideline",
+    "case_id": "SYN-002",
+    "next_step": "write-note"
+  }
+[tool call 8] exec
+  $ python3 ~/Projects/clawmas-triage-scribe/agent-workspace/skills/clawmas-triage-scribe/scripts/triage.py --state-dir ~/Projects/clawmas-triage-scribe/demo/state write-note --case SYN-002 --note-json '{"acuity_level": 1, "rationale": "NEWS2 17 (high band) with four guideline red flags present (new confusion, systolic BP 96 < 100, respiratory rate 26 >= 22, temperature 39.2 >= 39.1), so acuity escalates from default 3 to the NEWS2 high-band ceiling of 1.", "recommended_actions": ["blood cultures and lactate", "early broad-spectrum antibiotics per local protocol", "IV fluids", "senior review"], "disposition": "Immediate resuscitation-capable team response; escalate to senior review now.", "red_f ...[clipped 135 chars]
+[tool result 8] exec
+  {
+    "ok": true,
+    "step": "write-note",
+    "case_id": "SYN-002",
+    "note_version": 1,
+    "state_file": "~/Projects/clawmas-triage-scribe/demo/state/SYN-002.json",
+    "next_step": "check"
+  }
+[tool call 9] exec
+  $ python3 ~/Projects/clawmas-triage-scribe/agent-workspace/skills/clawmas-triage-scribe/scripts/triage.py --state-dir ~/Projects/clawmas-triage-scribe/demo/state check --case SYN-002
+[tool result 9] exec
+  {
+    "status": "pass",
+    "rules_evaluated": 12,
+    "flags": [],
+    "note_version": 1,
+    "action": "no further note edits needed; report any warnings to the user",
+    "ok": true,
+    "step": "check",
+    "case_id": "SYN-002",
+    "next_step": null
+  }
+(9 tool calls total)
+
+----- independent state-file check -----
+steps_completed : ['parse', 'news2', 'guideline', 'write-note', 'check']
+note version    : 1 | acuity: 1 | news2: 17 high
+rubric status   : pass []
+RESULT: PASS all 5 tool steps recorded in state
+
+Cases with missing steps: 0

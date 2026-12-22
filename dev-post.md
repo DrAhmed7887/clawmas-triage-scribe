@@ -51,7 +51,7 @@ The transcript shows, for each case:
 
 In that run, `SYN-001` and `SYN-002` passed the rubric with no flags. `SYN-003` passed with two warning-level flags (`R2-vitals-complete` and `R4-news2-score`, both caused by the missing vitals).
 
-**Video:** [VIDEO LINK: to be added before publishing]. No screen recording exists yet. The transcript above is the only recorded artifact of the run.
+**Video:** `demo/demo.mp4` (1280x720 H.264, 92 s) renders the recorded three-case run — the same `demo/transcript.txt` shown above — as a paged terminal replay with a title card. It will be uploaded to DEV or YouTube unlisted at publish time: [VIDEO LINK: to be added before publishing].
 
 **Repo:** [REPO LINK: to be added at publish time]. The repository is private until publication.
 
@@ -99,4 +99,4 @@ python3 -m unittest discover -s tests -v
 
 - The skill depends on the model following `SKILL.md`. The state file and rubric catch wrong order and many bad notes, but not every wrong clinical judgement.
 - The rewrite loop (rubric flags a blocker, agent rewrites the note) is covered by unit tests. The recorded model run did not trigger it.
-- The demo is a terminal transcript. A screen recording has not been made yet.
+- The demo is a terminal transcript rendered to video (`demo/demo.mp4`).
