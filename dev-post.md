@@ -1,6 +1,6 @@
 ---
 title: ClawmasTriageScribe: an OpenClaw skill that walks a synthetic ED triage note through five tool steps
-published: false
+published: true
 tags: openclawchallenge, openclaw, python, healthcare
 ---
 
@@ -51,9 +51,11 @@ The transcript shows, for each case:
 
 In that run, `SYN-001` and `SYN-002` passed the rubric with no flags. `SYN-003` passed with two warning-level flags (`R2-vitals-complete` and `R4-news2-score`, both caused by the missing vitals).
 
-**Video:** `demo/demo.mp4` (1280x720 H.264, 92 s) renders the recorded three-case run — the same `demo/transcript.txt` shown above — as a paged terminal replay with a title card. It will be uploaded to DEV or YouTube unlisted at publish time: [VIDEO LINK: to be added before publishing].
+**Video:** `demo/demo.mp4` (1280x720 H.264, 92 s) renders the recorded three-case run — the same `demo/transcript.txt` shown above — as a paged terminal replay with a title card: [Watch on YouTube (unlisted)](https://youtu.be/cxr4eh0C8PM).
 
-**Repo:** [REPO LINK: to be added at publish time]. The repository is private until publication.
+{% embed https://youtu.be/cxr4eh0C8PM %}
+
+**Repo:** [DrAhmed7887/clawmas-triage-scribe](https://github.com/DrAhmed7887/clawmas-triage-scribe)
 
 ## Track
 
