@@ -1,0 +1,116 @@
+{
+  "case_id": "SYN-001",
+  "steps_completed": [
+    "parse",
+    "news2",
+    "guideline",
+    "write-note",
+    "check"
+  ],
+  "vignette": {
+    "case_id": "SYN-001",
+    "age": 58,
+    "sex": "M",
+    "chief_complaint": "Central chest pressure for 40 minutes, started at rest, spreading to the left arm. Sweaty and nauseated.",
+    "complaint_category": "chest_pain",
+    "vitals": {
+      "resp_rate": 20,
+      "spo2": 96,
+      "on_supplemental_o2": false,
+      "systolic_bp": 148,
+      "pulse": 104,
+      "consciousness": "A",
+      "temperature_c": 36.8
+    }
+  },
+  "history": [
+    "hypertension"
+  ],
+  "missing_vitals": [],
+  "updated_at": "2026-12-22T19:36:22+00:00",
+  "news2": {
+    "complete": true,
+    "score": 1,
+    "partial_score": 1,
+    "band": "low",
+    "provisional_band_from_available_vitals": null,
+    "parameter_points": {
+      "resp_rate": 0,
+      "spo2": 0,
+      "supplemental_o2": 0,
+      "systolic_bp": 0,
+      "pulse": 1,
+      "consciousness": 0,
+      "temperature_c": 0
+    },
+    "missing_vitals": [],
+    "scale": "NEWS2 scale 1 (educational re-implementation, mock use only)"
+  },
+  "guideline": {
+    "guideline_id": "MOCK-CP-01",
+    "category": "chest_pain",
+    "default_acuity": 3,
+    "red_flags": [
+      "pain radiating to arm or jaw",
+      "diaphoresis",
+      "syncope",
+      "known coronary disease",
+      "pain at rest lasting more than 20 minutes"
+    ],
+    "recommended_actions": [
+      "12-lead ECG within 10 minutes",
+      "IV access",
+      "continuous cardiac monitoring if red flags present",
+      "analgesia per local protocol"
+    ],
+    "escalate_to_acuity_2_if": "any red flag present",
+    "news2_band_used": "low",
+    "news2_acuity_ceiling": 4,
+    "news2_response": "routine observation, reassess per local policy",
+    "acuity_scale": "1 = immediate ... 5 = non-urgent (mock)",
+    "source": "references/mock-triage-guidelines.md"
+  },
+  "note": {
+    "case_id": "SYN-001",
+    "age": 58,
+    "sex": "M",
+    "chief_complaint": "Central chest pressure for 40 minutes, started at rest, spreading to the left arm. Sweaty and nauseated.",
+    "vitals": {
+      "resp_rate": 20,
+      "spo2": 96,
+      "on_supplemental_o2": false,
+      "systolic_bp": 148,
+      "pulse": 104,
+      "consciousness": "A",
+      "temperature_c": 36.8
+    },
+    "news2_score": 1,
+    "news2_band": "low",
+    "guideline_id": "MOCK-CP-01",
+    "synthetic_notice": "SYNTHETIC DEMO DATA. Mock guideline. Not for clinical use. Not a medical device.",
+    "acuity_level": 2,
+    "rationale": "58-year-old man with central chest pressure at rest for 40 minutes radiating to the left arm, with diaphoresis and nausea; NEWS2 score 1 (low band) but three mock-guideline red flags are present, triggering escalation to acuity 2 within the acuity ceiling of 4.",
+    "recommended_actions": [
+      "12-lead ECG within 10 minutes",
+      "IV access",
+      "continuous cardiac monitoring if red flags present",
+      "analgesia per local protocol"
+    ],
+    "disposition": "Escalate to acuity 2: urgent ED evaluation with immediate ECG and cardiac monitoring.",
+    "red_flags_present": [
+      "pain radiating to arm or jaw",
+      "diaphoresis",
+      "pain at rest lasting more than 20 minutes"
+    ],
+    "data_gaps": [],
+    "version": 1,
+    "written_at": "2026-12-22T19:36:16+00:00"
+  },
+  "check": {
+    "status": "pass",
+    "rules_evaluated": 12,
+    "flags": [],
+    "note_version": 1,
+    "action": "no further note edits needed; report any warnings to the user"
+  }
+}

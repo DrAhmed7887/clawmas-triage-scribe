@@ -1,0 +1,128 @@
+{
+  "case_id": "SYN-003",
+  "steps_completed": [
+    "parse",
+    "news2",
+    "guideline",
+    "write-note",
+    "check"
+  ],
+  "vignette": {
+    "case_id": "SYN-003",
+    "age": 34,
+    "sex": "F",
+    "chief_complaint": "Sharp right lower abdominal pain since last night, worse on walking.",
+    "complaint_category": "abdominal_pain",
+    "vitals": {
+      "resp_rate": 16,
+      "spo2": 98,
+      "on_supplemental_o2": false,
+      "systolic_bp": 122,
+      "pulse": 92
+    }
+  },
+  "history": [],
+  "missing_vitals": [
+    "consciousness",
+    "temperature_c"
+  ],
+  "updated_at": "2026-12-22T19:37:22+00:00",
+  "news2": {
+    "complete": false,
+    "score": null,
+    "partial_score": 1,
+    "band": null,
+    "provisional_band_from_available_vitals": "low",
+    "parameter_points": {
+      "resp_rate": 0,
+      "spo2": 0,
+      "supplemental_o2": 0,
+      "systolic_bp": 0,
+      "pulse": 1
+    },
+    "missing_vitals": [
+      "consciousness",
+      "temperature_c"
+    ],
+    "scale": "NEWS2 scale 1 (educational re-implementation, mock use only)"
+  },
+  "guideline": {
+    "guideline_id": "MOCK-ABD-01",
+    "category": "abdominal_pain",
+    "default_acuity": 3,
+    "red_flags": [
+      "rigid abdomen",
+      "pain out of proportion to exam",
+      "vomiting blood",
+      "pregnancy possible",
+      "age over 65 with new severe pain"
+    ],
+    "recommended_actions": [
+      "analgesia",
+      "bloods including lipase",
+      "urine dip",
+      "pregnancy test where relevant",
+      "surgical review if peritonism"
+    ],
+    "escalate_to_acuity_2_if": "any red flag present",
+    "news2_band_used": null,
+    "news2_acuity_ceiling": null,
+    "news2_response": null,
+    "acuity_scale": "1 = immediate ... 5 = non-urgent (mock)",
+    "source": "references/mock-triage-guidelines.md"
+  },
+  "note": {
+    "case_id": "SYN-003",
+    "age": 34,
+    "sex": "F",
+    "chief_complaint": "Sharp right lower abdominal pain since last night, worse on walking.",
+    "vitals": {
+      "resp_rate": 16,
+      "spo2": 98,
+      "on_supplemental_o2": false,
+      "systolic_bp": 122,
+      "pulse": 92
+    },
+    "news2_score": null,
+    "news2_band": null,
+    "guideline_id": "MOCK-ABD-01",
+    "synthetic_notice": "SYNTHETIC DEMO DATA. Mock guideline. Not for clinical use. Not a medical device.",
+    "acuity_level": 3,
+    "rationale": "34F with sharp right lower abdominal pain since last night; available vitals are near-normal (only pulse 92 scores 1 point) and no guideline red flags are present, so default acuity 3 applies. NEWS2 is not computable because temperature and consciousness are missing, so no acuity ceiling applies.",
+    "recommended_actions": [
+      "analgesia",
+      "bloods including lipase",
+      "urine dip",
+      "pregnancy test where relevant",
+      "surgical review if peritonism"
+    ],
+    "disposition": "See in emergency department within urgent timeframe; complete missing vitals (temperature, consciousness) and monitor for peritonism.",
+    "red_flags_present": [],
+    "data_gaps": [
+      "consciousness",
+      "temperature_c"
+    ],
+    "version": 1,
+    "written_at": "2026-12-22T19:37:20+00:00"
+  },
+  "check": {
+    "status": "pass_with_flags",
+    "rules_evaluated": 12,
+    "flags": [
+      {
+        "id": "R2-vitals-complete",
+        "severity": "warning",
+        "message": "vitals missing: consciousness, temperature_c. Recheck at the bedside; cannot be fixed by rewriting the note.",
+        "fixable_by_rewriting_note": false
+      },
+      {
+        "id": "R4-news2-score",
+        "severity": "warning",
+        "message": "NEWS2 aggregate score unavailable (incomplete vitals)",
+        "fixable_by_rewriting_note": false
+      }
+    ],
+    "note_version": 1,
+    "action": "no further note edits needed; report any warnings to the user"
+  }
+}

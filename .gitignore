@@ -1,0 +1,15 @@
+# Bootstrap files OpenClaw seeds into the agent workspace (generic templates, recreated by `openclaw agents add`)
+agent-workspace/AGENTS.md
+agent-workspace/SOUL.md
+agent-workspace/IDENTITY.md
+agent-workspace/USER.md
+agent-workspace/HEARTBEAT.md
+agent-workspace/TOOLS.md
+agent-workspace/BOOTSTRAP.md
+agent-workspace/MEMORY.md
+agent-workspace/memory/
+agent-workspace/.openclaw/
+agent-workspace/.git/
+__pycache__/
+*.pyc
+triage-state/

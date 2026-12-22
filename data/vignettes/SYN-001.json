@@ -1,0 +1,19 @@
+{
+  "_synthetic": true,
+  "_notice": "Fictional vignette invented for a software demo. No real patient.",
+  "case_id": "SYN-001",
+  "age": 58,
+  "sex": "M",
+  "chief_complaint": "Central chest pressure for 40 minutes, started at rest, spreading to the left arm. Sweaty and nauseated.",
+  "complaint_category": "chest_pain",
+  "history": ["hypertension"],
+  "vitals": {
+    "resp_rate": 20,
+    "spo2": 96,
+    "on_supplemental_o2": false,
+    "systolic_bp": 148,
+    "pulse": 104,
+    "consciousness": "A",
+    "temperature_c": 36.8
+  }
+}

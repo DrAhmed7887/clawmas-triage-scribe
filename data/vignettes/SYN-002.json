@@ -1,0 +1,19 @@
+{
+  "_synthetic": true,
+  "_notice": "Fictional vignette invented for a software demo. No real patient.",
+  "case_id": "SYN-002",
+  "age": 79,
+  "sex": "F",
+  "chief_complaint": "Two days of fever and cough, now confused and drowsy per family.",
+  "complaint_category": "fever_suspected_infection",
+  "history": ["type 2 diabetes"],
+  "vitals": {
+    "resp_rate": 26,
+    "spo2": 91,
+    "on_supplemental_o2": true,
+    "systolic_bp": 96,
+    "pulse": 118,
+    "consciousness": "C",
+    "temperature_c": 39.2
+  }
+}
