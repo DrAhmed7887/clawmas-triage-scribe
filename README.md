@@ -4,7 +4,7 @@ An OpenClaw skill that takes a **synthetic** emergency-department chief-complain
 
 > **Synthetic data only.** Every vignette in this repo is invented. The guideline is a mock written for this demo. The NEWS2 scoring is an educational re-implementation. This is not a medical device and must not be used for real patients. The tool refuses any input that is not marked `"_synthetic": true`.
 
-Entry for the OpenClaw Challenge, track Workshop Wonders. Nothing in this repo is published; the remote is private.
+Entry for the OpenClaw Challenge: Round 2, track Workshop Wonders.
 
 ## Pipeline
 
@@ -30,10 +30,11 @@ agent-workspace/                       workspace of the dedicated "triage-scribe
 data/vignettes/SYN-00{1,2,3}.json      synthetic inputs
 harness/render_trace.py                prints the agent's tool calls from an exported session
 run_demo.sh                            real end-to-end run through the gateway
-demo/transcript.txt                    output of the last run
+demo/transcript.txt                    output of the verified three-case run
+demo/demo.mp4                          rendered terminal-replay video (1280x720, 92 s)
 demo/state/                            per-case state files written by that run
 tests/test_triage.py                   offline tests of the tool script (no model)
-dev-post.md                            draft DEV post (not published)
+dev-post.md                            DEV challenge submission post
 ```
 
 The three vignettes:
@@ -85,4 +86,4 @@ These cover the tool script only: NEWS2 scores, input validation, step ordering,
 
 - The skill relies on the model following SKILL.md. The state file and rubric catch wrong order and bad notes, not every wrong judgement (for example, which red flags apply).
 - In the recorded demo run the first note passed the rubric for every case, so the rewrite loop (check flags a blocker, agent rewrites the note) is covered by the unit tests but was not exercised by the model in that run.
-- The recorded demo is a terminal transcript. A screen recording has not been made.
+- The recorded demo is a terminal transcript (`demo/transcript.txt`) rendered to video (`demo/demo.mp4`).
